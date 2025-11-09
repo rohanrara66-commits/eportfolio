@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Rohit Singh | Portfolio</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body {
+      margin:0; padding:0;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background:linear-gradient(120deg,#ade8f4 0%,#a0c4ff 100%);
+      color:#10304a;min-height:100vh;
+    }
+    a { color:#009adb;text-decoration:none;}
+    a:hover {color:#163875;}
+    header {
+      background:#e7f9fa;width:100%;box-shadow:0 2px 16px #60caf633;padding:1.12em 0;
+    }
+    .navbar {display:flex;align-items:center;justify-content:space-between;max-width:900px;margin:0 auto;}
+    .nav-img {width:44px;height:44px;border-radius:50%;border:2.5px solid #90e0ef;object-fit:cover;box-shadow:0 0 10px #ade8f4;}
+    .nav-name {font-weight:900;font-size:1.15em;margin-left:.7em;color:#0077b6;}
+    .nav-links {display:flex;gap:2em;}
+    .nav-link {font-weight:700;color:#009adf;font-size:1.1em;transition:.22s;position:relative;}
+    .nav-link:hover {color:#163875;}
+    .hero {background: linear-gradient(145deg,#caf0f8 40%,#90e0ef 100%);color:#163875; text-align:center;padding:2.3em 1em 2.7em;box-shadow:0 7px 24px #72e6f352;border-radius:0 0 40px 40px;margin-bottom:1.5em;}
+    .hero-photo {width:165px;height:165px;border-radius:50%;border:6px solid #48cae4;object-fit:cover;background:#fff;box-shadow:0 0 65px #48cae4,0 0 17px 7px #60caf688;margin:0 auto 1.4em;transition:.29s;filter:brightness(1.07);animation:glowphoto 2s infinite alternate;}
+    @keyframes glowphoto {from{box-shadow:0 0 65px #48cae4;}to{box-shadow:0 0 110px 30px #90e0ef88;}}
+    .hero-photo:hover {box-shadow:0 0 120px 40px #99f6e4;}
+    .hero h1 {font-size:2.95em;margin:0 0 .18em;font-weight:900;letter-spacing:.6px;}
+    .hero p {max-width:510px;margin:0 auto 1.25em;font-size:1.13em;}
+    h2 {text-align:center;color:#0077b6;margin:2.15em 0 .76em;font-size:2em;}
+    .skills-list {display:flex;justify-content:center;gap:22px;flex-wrap:wrap;margin:.7em 0 2em;}
+    .skill-item {
+      background: linear-gradient(90deg,#e0fbfc 0%,#b6f0e0 70%);
+      color:#2977af;border-radius:14px;
+      padding:.92em 1.9em;font-weight:700;
+      font-size:1.03em;box-shadow: 0 2px 20px #90e0ef44;
+      transition: box-shadow .23s,color .22s,transform .22s;
+      cursor:pointer; filter:brightness(.98);
+    }
+    .skill-item:hover { color:#008ea6;background:#c3bef7;box-shadow:0 8px 38px #007fff44;transform:scale(1.1) translateY(-5px);filter:brightness(1);}
+    .interests-list {display:flex;flex-wrap:wrap;justify-content:center;gap:13px;margin:1em 0;}
+    .interest-item {background: linear-gradient(90deg,#b6f0e0 60%,#ffddd2 210%);color:#0077b6;padding:.8em 1.5em;border-radius:13px;font-weight:700;font-size:.98em;transition:background .2s,color .2s,box-shadow .2s;box-shadow:0 2px 18px #a0c4ff33;cursor:pointer;opacity:.92;}
+    .interest-item:hover{background:#c7f9cc;color:#247ba0;box-shadow:0 6px 22px #0077b64e;}
+    .projects-grid {display:grid;grid-template-columns:1fr 1fr;gap:2em;max-width:900px;margin:2.4em auto;}
+    .project-card {background:#f8fafc;border-radius:16px;box-shadow:0 4px 28px #00b4d825;padding:1.1em;display:flex;flex-direction:column;align-items:center;transition:.25s;}
+    .project-card:hover, .project-card:focus {box-shadow:0 14px 44px #00b4d899,0 0 24px #bbf7d0;transform:scale(1.048);z-index:2;}
+    .project-img {width:100%;max-width:320px;min-height:110px;max-height:150px;border-radius:11px;object-fit:cover;box-shadow:0 3px 17px #90e0ef55;margin-bottom:.69em;transition:.21s;}
+    .project-card:hover .project-img {box-shadow:0 0 35px #99f6e4;}
+    .project-title {font-weight:900;font-size:1.21em;margin:.24em 0;color:#184e77;}
+    .project-desc {text-align:center;}
+    .project-extra {font-size:.96em;color:#088c49;}
+    .swiper-learnings {display:flex;flex-wrap: wrap;gap:1.5em;justify-content:center;background:#e4fcff;border-radius:18px;padding:2em 1em;margin-bottom:2.8em;}
+    .learn-card {flex:1 1 320px;background:#fffefd;border-radius:13px;box-shadow:0 6px 24px #009adf0e;padding:1.2em;min-width:260px;max-width:380px;transition:box-shadow .26s,transform .25s;}
+    .learn-card:hover{box-shadow:0 12px 46px #47b6f670,0 0 20px #006fb840;transform:scale(1.04);}
+    .learn-card strong {color:#0077b6;font-size:1.17em;display:block;margin-bottom:.3em;}
+    .learn-card ul {font-size:.98em;padding-left:1.2em;text-align:left;}
+    .video-wrapper {background:#e0f7fa;border-radius:18px;box-shadow:0 8px 37px #90e0ef50;max-width:600px;margin:0 auto 2em;padding:1.25em;}
+    .video-wrapper iframe {width:100%;min-height:340px;border-radius:12px;border:none;display:block;background:#111;}
+    .video-help{font-size:.99em;color:#13395e;text-align:center;margin:.8em 0;}
+    /* PPT section matches video styling */
+    .ppt-section {background:#e0f0ff;border-radius:18px;box-shadow:0 8px 37px #90e0ef40;max-width:700px;margin:0 auto 2.5em;padding:1.35em;}
+    .ppt-section iframe {width:100%;min-height:370px;border-radius:14px;border:none;display:block;background:#fff;}
+    .ppt-note {font-size:.97em; color:#13395e; text-align:center; margin:.6em 0 0;}
+    .contact-section{background:#f1f8ff;padding:2.3em 1.4em;border-radius:18px;max-width:410px;margin:3em auto;box-shadow:0 7px 34px #90e0ef20;}
+    .contact-section h2 {color:#0077b6;}
+    .contact-section p {font-size:1.1em;font-weight:600;}
+    .contact-section a {color:#0077b6;}
+    .contact-section a:hover{color:#00b4d8;}
+    @media (max-width:700px){.projects-grid{grid-template-columns:1fr;}.video-wrapper,.ppt-section{padding:.3em;}}
+  </style>
+</head>
+<body>
+<header>
+  <div class="navbar">
+    <div style="display:flex;align-items:center;">
+      <img src="https://media.licdn.com/dms/image/v2/D4D03AQEC9s-8XpL3AA/profile-displayphoto-shrink_400_400/B4DZi95SZXG8Ao-/0/1755532569041?e=1764201600&v=beta&t=BArzFAelE-50HqlhdoE0YKC4BWEFWREwojuBsJHZ8Uo" alt="Rohit Singh" class="nav-img">
+      <span class="nav-name">Rohit Singh</span>
+    </div>
+    <nav class="nav-links">
+      <a class="nav-link" href="#about">About</a>
+      <a class="nav-link" href="#skills">Skills</a>
+      <a class="nav-link" href="#projects">Projects</a>
+      <a class="nav-link" href="#learnings">Top 50 Learnings</a>
+      <a class="nav-link" href="#intro-video">Introduction Video</a>
+      <a class="nav-link" href="#ppt">PPT</a>
+      <a class="nav-link" href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+<div class="hero" id="about">
+  <img src="https://media.licdn.com/dms/image/v2/D4D03AQEC9s-8XpL3AA/profile-displayphoto-shrink_400_400/B4DZi95SZXG8Ao-/0/1755532569041?e=1764201600&v=beta&t=BArzFAelE-50HqlhdoE0YKC4BWEFWREwojuBsJHZ8Uo" class="hero-photo" alt="Rohit Singh"/>
+  <h1>Rohit Singh</h1>
+  <p>BTech Student at Graphic Era Hill University, passionate about web development, programming, and problem solving.</p>
+</div>
+<div class="container">
+  <h2 id="skills">Skills</h2>
+  <div class="skills-list">
+    <div class="skill-item">Python</div>
+    <div class="skill-item">C</div>
+    <div class="skill-item">C++</div>
+  </div>
+  <h2>Areas of Interest</h2>
+  <div class="interests-list">
+    <div class="interest-item">Artificial Intelligence</div>
+    <div class="interest-item">Machine Learning</div>
+    <div class="interest-item">Web Development</div>
+    <div class="interest-item">Cybersecurity</div>
+    <div class="interest-item">Cloud Computing</div>
+    <div class="interest-item">Data Structures & Algorithms</div>
+  </div>
+  <h2 id="projects">Projects</h2>
+  <div class="projects-grid">
+    <div class="project-card">
+      <img src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&w=600&q=80" alt="Event Management System" class="project-img">
+      <div class="project-title">Event Management System</div>
+      <div class="project-desc">
+        Created a full-stack event management system for attendee registration, event scheduling and analytics.<br>
+        <b>First Year Project</b><br>
+        <span class="project-extra">
+          Skills: Full-stack basics, database design, event-driven logic, UI with HTML+CSS.
+        </span>
+      </div>
+    </div>
+    <div class="project-card">
+      <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=600&q=80" alt="Parking Slot Management System" class="project-img">
+      <div class="project-title">Parking Slot Management System</div>
+      <div class="project-desc">
+        Smart parking solution optimizing slot allocation and space usage with real-time status.<br>
+        <b>Second Year Project</b><br>
+        <span class="project-extra">
+          Skills: Algorithm design, minimal backend API, UX improvements using React.js.
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Top 50 Learnings Section -->
+  <h2 id="learnings">Top 50 Learnings</h2>
+  <div class="swiper-learnings">
+    <div class="learn-card"><strong>SWOC Analysis</strong><ul><li>Analyzed strengths and weaknesses for self-awareness.</li><li>Identified gaps and started improving them.</li><li>Found opportunities for growth in academics and skills.</li><li>Learnt to manage challenges positively.</li><li>Became structured and analytical about personal development.</li><li>Presented SWOC to peers and received constructive feedback.</li><li>Set short and long-term goals using the SWOC framework.</li><li>Improved clarity in self-assessments.</li><li>Learned SWOC’s value in career planning and progress tracking.</li><li>Use SWOC regularly to monitor growth and direction.</li></ul></div>
+    <div class="learn-card"><strong>Self Introduction</strong><ul><li>Gained confidence in introducing myself in all settings.</li><li>Learnt the art of concise, engaging introductions.</li><li>Organized my presentations for maximum clarity.</li><li>Improved body language, voice, and self-presentation.</li><li>Practiced both formal and informal variants.</li><li>Became less nervous and more authentic on stage.</li><li>Incorporated peer review for further polish.</li><li>Adapted intros for different events and audiences.</li><li>Applied introduction skills in interviews.</li><li>Enhanced my tone, clarity, and flow over time.</li></ul></div>
+    <div class="learn-card"><strong>Presentation Skills</strong><ul><li>Planned and delivered well-structured presentations.</li><li>Studied audience targeting before any delivery.</li><li>Mastered body language, visuals, and voice control.</li><li>Refined organization with clear starts and finishes.</li><li>Conquered stage fright and nervousness.</li><li>Became better at keeping time and handling Q&A.</li><li>Improved slide/visual clarity for audience engagement.</li><li>Communicated complex topics simply and powerfully.</li><li>Benefited hugely from ongoing real-time feedback.</li><li>Can now present confidently before faculty or peers.</li></ul></div>
+    <div class="learn-card"><strong>Public Speaking</strong><ul><li>Learned to address groups and overcame fear.</li><li>Built fluency and comfort with JAM/extempore rounds.</li><li>Tuned clarity, modulation, and delivery techniques.</li><li>Gained confidence from iterative feedback processes.</li><li>Improved organizing thoughts before speaking.</li><li>Practiced using eye contact and listener engagement.</li><li>Learnt to present structured answers even impromptu.</li><li>Developed a personal delivery style for speeches.</li><li>Became more natural, at ease, and articulate.</li><li>Apply public speaking skills in every interview today.</li></ul></div>
+    <div class="learn-card"><strong>Art of Conversation</strong><ul><li>Learnt to begin and grow productive conversations with anybody.</li><li>Gained active listening and communication etiquette skills.</li><li>Became more polite, courteous, and confident.</li><li>Mastered non-verbal as well as spoken communication.</li><li>Adapted to various professional and casual scenarios.</li><li>Balanced speaking and listening for good rapport.</li><li>Became culturally and socially aware in interactions.</li><li>Found ease in group and individual discussions.</li><li>Handle both formal meetings and casual chats smoothly.</li><li>Initiate, sustain, and conclude conversations effectively.</li></ul></div>
+  </div>
+  <!-- End Learnings Section -->
+
+  <h2 id="intro-video">Introduction Video</h2>
+  <div class="video-wrapper">
+    <iframe src="https://drive.google.com/file/d/1ZdUTfEPatKs9iOKBDQFrkNR3uEeYkqmw/preview" allowfullscreen></iframe>
+    <div class="video-help">
+      <b>Note:</b> If the video is not previewing, please ensure your Google Drive file is public and try viewing on a web server.
+    </div>
+  </div>
+
+  <!-- PPT Preview Section -->
+  <h2 id="ppt" style="margin-top:2.2em;">Project Presentation (PPT)</h2>
+  <div class="ppt-section">
+    <iframe src="https://drive.google.com/file/d/1pGaVnocnLUiws1ZtBzjjozOsb4ufdW5Z/preview" allowfullscreen></iframe>
+    <div class="ppt-note">
+      <b>Note:</b> If the PPT is not visible, make sure Google Drive permissions are "Anyone with the link" and try viewing from a server or strong network.
+    </div>
+  </div>
+
+  <section class="contact-section" id="contact">
+    <h2>Contact Me</h2>
+    <p>Email: <a href="mailto:rohit@example.com">rohit@example.com</a></p>
+    <p>LinkedIn: <a target="_blank" href="https://www.linkedin.com/in/rohit-singh-16845137b?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app">rohit-singh-16845137b</a></p>
+  </section>
+</div>
+</body>
+</html>
